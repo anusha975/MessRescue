@@ -1,0 +1,63 @@
+{
+  "selected_model": "Logistic Regression",
+  "dataset_source": "simulated_campus_baseline",
+  "is_demo_baseline": true,
+  "leakage_guard": "chronological_split_and_shifted_lag_features",
+  "train_cutoff_date": "2026-10-25",
+  "train_samples": 1008,
+  "test_samples": 336,
+  "positive_rate_test": 0.3899,
+  "models": [
+    {
+      "model_name": "Logistic Regression",
+      "precision": 0.9044,
+      "recall": 0.9389,
+      "f1_score": 0.9213,
+      "roc_auc": 0.9877,
+      "confusion_matrix": [
+        [
+          192,
+          13
+        ],
+        [
+          8,
+          123
+        ]
+      ]
+    },
+    {
+      "model_name": "Random Forest",
+      "precision": 0.9023,
+      "recall": 0.916,
+      "f1_score": 0.9091,
+      "roc_auc": 0.9831,
+      "confusion_matrix": [
+        [
+          192,
+          13
+        ],
+        [
+          11,
+          120
+        ]
+      ]
+    },
+    {
+      "model_name": "Gradient Boosting",
+      "precision": 0.9065,
+      "recall": 0.9618,
+      "f1_score": 0.9333,
+      "roc_auc": 0.9866,
+      "confusion_matrix": [
+        [
+          192,
+          13
+        ],
+        [
+          5,
+          126
+        ]
+      ]
+    }
+  ]
+}
