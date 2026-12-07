@@ -149,7 +149,12 @@ def test_security_headers_health_upload_magic_bytes_and_rate_limit(prod_env):
     rep_h = {"Authorization": f"Bearer {make_jwt('u-rep-a', 'repa@kitsw.edu')}"}
 
     with TestClient(app) as client:
-        # 1. Health & readiness endpoints
+        # 1. Root, Health & readiness endpoints
+        root_res = client.get("/")
+        assert root_res.status_code == 200
+        assert root_res.json()["status"] == "ok"
+        assert root_res.json()["docs"] == "/docs"
+
         h = client.get("/health")
         assert h.status_code == 200
         assert h.json()["status"] == "ok"

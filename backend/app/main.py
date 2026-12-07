@@ -40,6 +40,18 @@ app.add_middleware(SecurityAndObservabilityMiddleware)
 register_exception_handlers(app)
 
 
+@app.get("/", tags=["System"])
+def root_info() -> dict:
+    return {
+        "status": "ok",
+        "service": settings.APP_NAME,
+        "docs": "/docs",
+        "health": "/health",
+        "readiness": "/health/ready",
+        "api_prefix": settings.API_V1_PREFIX,
+    }
+
+
 @app.get("/health", tags=["System"])
 def health_check() -> dict:
     return {
